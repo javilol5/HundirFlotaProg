@@ -1,26 +1,48 @@
 package org.example;
-import java.util.Random;
+
+import java.util.Scanner;
 
 public class Main {
 
-    static String tablero = "0000OOOO0000OOOO";
+    static int TAMANO = 4;
 
-    public static void main (String [] args){
+    public static void main(String[] args) {
 
-        Random random = new Random();
-        int num = random.nextInt(16);
-        tablero = tablero.substring(0, num) + "B" + tablero.substring(num + 1);
+        Scanner sc = new Scanner(System.in);
 
-        System.out.println("+---+---+---+---+");
-        System.out.println("| " + tablero.charAt(0) + " | " + tablero.charAt(1) + " | " + tablero.charAt(2) + " | " + tablero.charAt(3) + " |");
-        System.out.println("+---+---+---+---+");
-        System.out.println("| " + tablero.charAt(4) + " | " + tablero.charAt(5) + " | " + tablero.charAt(6) + " | " + tablero.charAt(7) + " |");
-        System.out.println("+---+---+---+---+");
-        System.out.println("| " + tablero.charAt(8) + " | " + tablero.charAt(9) + " | " + tablero.charAt(10) + " | " + tablero.charAt(11) + " |");
-        System.out.println("+---+---+---+---+");
-        System.out.println("| " + tablero.charAt(12) + " | " + tablero.charAt(13) + " | " + tablero.charAt(14) + " | " + tablero.charAt(15) + " |");
-        System.out.println("+---+---+---+---+");
+        Tablero t = new Tablero();
 
+
+
+        t.inicial();
+
+
+        int cordX = -1;
+        while (cordX < 1 || cordX > TAMANO) {
+            System.out.print("Cordenada X →: ");
+            cordX = sc.nextInt();
+
+            if (cordX < 1 || cordX > TAMANO) {
+                System.out.println("❌ Valor inválido. Debe estar entre 1 y " + TAMANO + ".");
+            }
+        }
+
+        int cordY = -1;
+        while (cordY < 1 || cordY > TAMANO) {
+            System.out.print("Cordenada Y ↓: ");
+            cordY = sc.nextInt();
+
+            if (cordY < 1 || cordY > TAMANO) {
+                System.out.println("❌ Valor inválido. Debe estar entre 1 y " + TAMANO + ".");
+            }
+        }
+
+        while (Tablero.BARCOSRESTANTES > 0) {
+            t.ataque(cordX, cordY);
+        }
+
+        sc.close();
     }
+
 
 }
