@@ -15,6 +15,7 @@ public class Main {
 
         while (t.finJuego() != TRUE) {
             t.mostrar();
+            System.out.println("Ataques realizados: " + t.getIntentos());
 
             int cordX = -1;
             while (cordX < 1 || cordX > Tablero.TAM) {

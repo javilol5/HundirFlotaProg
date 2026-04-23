@@ -8,6 +8,7 @@ public class Tablero {
     public static final int BARCOS = 3;
     public static final int TAM = 4;
     public int barcosRestantes;
+    public int intentos;
 
     public static final String DIVISOR;
     static {
@@ -24,6 +25,7 @@ public class Tablero {
         for (int i = 0; i < tablero.length; i++) {
             tablero[i] = '~';
         }
+        intentos = 0;
         colocarBarcos();
     }
 
@@ -77,10 +79,15 @@ public class Tablero {
             System.out.println("Awa");
             tablero[pos] = 'O';
         }
+        intentos++;
     }
 
     public boolean finJuego() {
         return barcosRestantes == 0;
+    }
+
+    public int getIntentos() {
+        return intentos;
     }
 
     public void mostrar() {
