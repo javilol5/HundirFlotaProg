@@ -2,44 +2,45 @@ package org.example;
 
 import java.util.Scanner;
 
+import static java.lang.Boolean.FALSE;
+import static java.lang.Boolean.TRUE;
+
 public class Main {
-
-    static int TAMANO = 4;
-
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
-
         Tablero t = new Tablero();
 
+        System.out.println("=== HUNDIR LA FLOTA ===");
 
+        while (t.finJuego() != TRUE) {
+            t.mostrar();
 
-        t.inicial();
+            int cordX = -1;
+            while (cordX < 1 || cordX > Tablero.TAM) {
+                System.out.print("Cordenada X →: ");
+                cordX = sc.nextInt();
 
-
-        int cordX = -1;
-        while (cordX < 1 || cordX > TAMANO) {
-            System.out.print("Cordenada X →: ");
-            cordX = sc.nextInt();
-
-            if (cordX < 1 || cordX > TAMANO) {
-                System.out.println("❌ Valor inválido. Debe estar entre 1 y " + TAMANO + ".");
+                if (cordX < 1 || cordX > Tablero.TAM) {
+                    System.out.println("❌ Valor inválido. Debe estar entre 1 y " + Tablero.TAM + ".");
+                }
             }
-        }
 
-        int cordY = -1;
-        while (cordY < 1 || cordY > TAMANO) {
-            System.out.print("Cordenada Y ↓: ");
-            cordY = sc.nextInt();
+            int cordY = -1;
+            while (cordY < 1 || cordY > Tablero.TAM) {
+                System.out.print("Cordenada Y ↓: ");
+                cordY = sc.nextInt();
 
-            if (cordY < 1 || cordY > TAMANO) {
-                System.out.println("❌ Valor inválido. Debe estar entre 1 y " + TAMANO + ".");
+                if (cordY < 1 || cordY > Tablero.TAM) {
+                    System.out.println("❌ Valor inválido. Debe estar entre 1 y " + Tablero.TAM + ".");
+                }
             }
+
+
+            t.ataque(cordX - 1, cordY - 1);
         }
 
-        while (Tablero.BARCOSRESTANTES > 0) {
-            t.ataque(cordX, cordY);
-        }
+        t.mostrar();
 
         sc.close();
     }
